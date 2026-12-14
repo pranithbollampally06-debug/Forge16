@@ -37,15 +37,15 @@ Registers are written as `R0` through `R7`, and operands are separated by
 commas. Labels start with a letter or underscore and end with a colon. Comments
 start with a semicolon.
 
-```asm
-; This is a comment
-LI R0, 12
-JMP START
+An example of the syntax:
 
-START:
-OUT 0, R0
-HALT
-```
+- `; This is a comment`
+- `LI R0, 12`
+- `JMP START`
+- (blank line)
+- `START:`
+- `OUT 0, R0`
+- `HALT`
 
 Immediate values for `LI` are signed values from `-128` through `127`.
 Memory addresses and I/O ports are unsigned values from `0` through `255`.
@@ -104,83 +104,62 @@ The opcodes are:
 | `IN` | `01110` | `OUT` | `01111` |
 | `HALT` | `10000` |  |  |
 
-For example, `LI R0, 12` is encoded as:
-
-```text
-00110 000 00001100
-```
-
-or, as one 16-bit instruction:
-
-```text
-0011000000001100
-```
+For example, `LI R0, 12` is encoded as `00110 000 00001100`, or as one
+16-bit instruction: `0011000000001100`.
 
 ## 6. Required example programs
 
 ### Arithmetic
 
-```asm
-LI R0, 12
-LI R1, 30
-ADD R2, R0, R1
-OUT 0, R2
-HALT
-```
+The program is:
 
-Expected output:
+- `LI R0, 12`
+- `LI R1, 30`
+- `ADD R2, R0, R1`
+- `OUT 0, R2`
+- `HALT`
 
-```text
-42
-```
+Expected output: `42`
 
 ### Loop
 
-```asm
-LI R0, 0
-LI R1, 1
-LI R2, 1
-LI R3, 6
-LI R5, 0
+The program is:
 
-LOOP:
-ADD R0, R0, R1
-ADD R1, R1, R2
-SUB R5, R1, R3
-BNE LOOP
+- `LI R0, 0`
+- `LI R1, 1`
+- `LI R2, 1`
+- `LI R3, 6`
+- `LI R5, 0`
+- (blank line)
+- `LOOP:`
+- `ADD R0, R0, R1`
+- `ADD R1, R1, R2`
+- `SUB R5, R1, R3`
+- `BNE LOOP`
+- (blank line)
+- `OUT 0, R0`
+- `HALT`
 
-OUT 0, R0
-HALT
-```
-
-Expected output:
-
-```text
-15
-```
+Expected output: `15`
 
 The loop adds the values 1 through 5. When `R1` becomes 6, the subtraction
 sets the zero flag and `BNE` stops looping.
 
 ### Subroutine
 
-```asm
-LI R0, 7
-LI R1, 8
-CALL ADD_NUMBERS
-OUT 0, R2
-HALT
+The program is:
 
-ADD_NUMBERS:
-ADD R2, R0, R1
-RET
-```
+- `LI R0, 7`
+- `LI R1, 8`
+- `CALL ADD_NUMBERS`
+- `OUT 0, R2`
+- `HALT`
+- (blank line)
+- `ADD_NUMBERS:`
+- `ADD R2, R0, R1`
+- `RET`
 
-Expected output:
-
-```text
-15
-```
+Expected output: `15`
 
 `CALL` places the return address on the stack. `RET` takes that address back
 off the stack and continues the main program.
@@ -200,13 +179,12 @@ off the stack and continues the main program.
 - Invalid opcode or invalid 16-bit instruction
 
 The error messages include the line number when the problem is in the source
-file. For example:
+file. For example, these are the messages for an invalid register, an
+out-of-range immediate, and an undefined label:
 
-```text
-line 1: invalid register 'R9'
-line 1: immediate value must be -128 through 127
-line 1: undefined label 'MISSING'
-```
+- `line 1: invalid register 'R9'`
+- `line 1: immediate value must be -128 through 127`
+- `line 1: undefined label 'MISSING'`
 
 ## 8. Testing plan
 
