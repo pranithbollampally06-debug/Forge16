@@ -1,6 +1,6 @@
-# Forge16 Language Specification
+**Forge16 Language Specification**
 
-## 1. Short description
+**1. Short description**
 
 For my custom language, I chose the name **Forge16**. The name is not meant to
 represent anything complicated. I chose it because the language builds a
@@ -11,7 +11,7 @@ does not become too large to assemble and simulate for this project. Forge16
 supports arithmetic, logic, memory, branches, subroutines, and numeric console
 I/O.
 
-## 2. Main design choices
+**2. Main design choices**
 
 | Part | Choice |
 |---|---|
@@ -31,7 +31,7 @@ Memory is unified, meaning that the same address space is used for the program,
 data, and stack. In normal programs, I keep data addresses away from the
 instructions so that a store does not overwrite the program accidentally.
 
-## 3. Syntax
+**3. Syntax**
 
 Registers are written as `R0` through `R7`, and operands are separated by
 commas. Labels start with a letter or underscore and end with a colon. Comments
@@ -50,7 +50,7 @@ An example of the syntax:
 Immediate values for `LI` are signed values from `-128` through `127`.
 Memory addresses and I/O ports are unsigned values from `0` through `255`.
 
-## 4. Instructions
+**4. Instructions**
 
 | Instruction | Syntax | What it does | Flags |
 |---|---|---|---|
@@ -76,7 +76,7 @@ The zero flag is set when the result is zero. The negative flag uses bit 15 of
 the result. Carry is used for unsigned addition, and overflow is used when a
 signed arithmetic result is too large or too small for 16 bits.
 
-## 5. Binary encoding
+**5. Binary encoding**
 
 Every instruction is exactly 16 bits. The first five bits are always the
 opcode. Unused bits are zero.
@@ -107,9 +107,9 @@ The opcodes are:
 For example, `LI R0, 12` is encoded as `00110 000 00001100`, or as one
 16-bit instruction: `0011000000001100`.
 
-## 6. Required example programs
+**6. Required example programs**
 
-### Arithmetic
+**Arithmetic**
 
 The program is:
 
@@ -121,7 +121,7 @@ The program is:
 
 Expected output: `42`
 
-### Loop
+**Loop**
 
 The program is:
 
@@ -145,7 +145,7 @@ Expected output: `15`
 The loop adds the values 1 through 5. When `R1` becomes 6, the subtraction
 sets the zero flag and `BNE` stops looping.
 
-### Subroutine
+**Subroutine**
 
 The program is:
 
@@ -164,7 +164,7 @@ Expected output: `15`
 `CALL` places the return address on the stack. `RET` takes that address back
 off the stack and continues the main program.
 
-## 7. Errors the assembler or simulator should report
+**7. Errors the assembler or simulator should report**
 
 - Unknown instruction
 - Invalid register
@@ -186,7 +186,7 @@ out-of-range immediate, and an undefined label:
 - `line 1: immediate value must be -128 through 127`
 - `line 1: undefined label 'MISSING'`
 
-## 8. Testing plan
+**8. Testing plan**
 
 The initial tests check the three required examples, input/output, negative
 values, branches, logic operations, memory, labels, subroutines, stack errors,
