@@ -1,0 +1,15 @@
+; Calculate 1 + 2 + 3 + 4 + 5.
+LI R0, 0
+LI R1, 1
+LI R2, 1
+LI R3, 6
+LI R5, 0
+
+LOOP:
+ADD R0, R0, R1
+ADD R1, R1, R2
+SUB R5, R1, R3
+BNE LOOP
+
+OUT 0, R0
+HALT

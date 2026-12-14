@@ -1,0 +1,28 @@
+test_arithmetic_example (tests.Forge16Tests.test_arithmetic_example) ... ok
+test_carry_and_signed_overflow_flags (tests.Forge16Tests.test_carry_and_signed_overflow_flags) ... ok
+test_duplicate_label (tests.Forge16Tests.test_duplicate_label) ... ok
+test_every_instruction_is_16_bits (tests.Forge16Tests.test_every_instruction_is_16_bits) ... ok
+test_immediate_out_of_range (tests.Forge16Tests.test_immediate_out_of_range) ... ok
+test_input_and_output (tests.Forge16Tests.test_input_and_output) ... ok
+test_invalid_io_port (tests.Forge16Tests.test_invalid_io_port) ... ok
+test_invalid_memory_address (tests.Forge16Tests.test_invalid_memory_address) ... ok
+test_invalid_opcode (tests.Forge16Tests.test_invalid_opcode) ... ok
+test_invalid_register (tests.Forge16Tests.test_invalid_register) ... ok
+test_logic_memory_and_jump_instructions (tests.Forge16Tests.test_logic_memory_and_jump_instructions) ... ok
+test_loop_example (tests.Forge16Tests.test_loop_example) ... ok
+test_missing_halt (tests.Forge16Tests.test_missing_halt) ... ok
+test_negative_immediate (tests.Forge16Tests.test_negative_immediate) ... ok
+test_nontrivial_fibonacci_example (tests.Forge16Tests.test_nontrivial_fibonacci_example) ... ok
+test_nontrivial_input_memory_subroutine_example (tests.Forge16Tests.test_nontrivial_input_memory_subroutine_example) ... ok
+test_opcodes_are_unique (tests.Forge16Tests.test_opcodes_are_unique) ... ok
+test_program_too_large (tests.Forge16Tests.test_program_too_large) ... ok
+test_stack_underflow (tests.Forge16Tests.test_stack_underflow) ... ok
+test_subroutine_example (tests.Forge16Tests.test_subroutine_example) ... ok
+test_undefined_label (tests.Forge16Tests.test_undefined_label) ... ok
+test_wrong_operand_count (tests.Forge16Tests.test_wrong_operand_count) ... ok
+test_zero_branch (tests.Forge16Tests.test_zero_branch) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.002s
+
+OK
